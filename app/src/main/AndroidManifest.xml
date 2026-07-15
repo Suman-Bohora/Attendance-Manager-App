@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AttendanceManagerApp">
+        <activity
+            android:name=".ScanAttendanceActivity"
+            android:exported="false"
+            android:label="@string/title_activity_scan_attendance"
+            android:theme="@style/Theme.AttendanceManagerApp" />
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false"
+            android:label="@string/title_activity_profile"
+            android:theme="@style/Theme.AttendanceManagerApp" />
+        <activity
+            android:name=".AddTeacherActivity"
+            android:exported="false"
+            android:label="@string/title_activity_add_teacher"
+            android:theme="@style/Theme.AttendanceManagerApp" />
+        <activity
+            android:name=".StudentDashboardActivity"
+            android:exported="false"
+            android:label="@string/title_activity_student_dashboard"
+            android:theme="@style/Theme.AttendanceManagerApp" />
+        <activity
+            android:name=".AdminDashboardActivity"
+            android:exported="false"
+            android:label="@string/title_activity_admin_dashboard"
+            android:theme="@style/Theme.AttendanceManagerApp" />
+        <activity
+            android:name=".RegisterAdminActivity"
+            android:exported="false"
+            android:label="@string/title_activity_register_admin"
+            android:theme="@style/Theme.AttendanceManagerApp" />
+        <activity
+            android:name=".AttendanceListActivity"
+            android:exported="false"
+            android:label="@string/title_activity_attendance_list"
+            android:theme="@style/Theme.AttendanceManagerApp" />
+        <activity
+            android:name=".MarkAttendanceActivity"
+            android:exported="false"
+            android:label="@string/title_activity_mark_attendance"
+            android:theme="@style/Theme.AttendanceManagerApp" />
+        <activity
+            android:name=".StudentListActivity"
+            android:exported="false"
+            android:label="@string/title_activity_student_list"
+            android:theme="@style/Theme.AttendanceManagerApp" />
+        <activity
+            android:name=".AddStudentActivity"
+            android:exported="false"
+            android:label="@string/title_activity_add_student"
+            android:theme="@style/Theme.AttendanceManagerApp" />
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity> <!-- ✅ SAFE ACTIVITIES -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true" />
+        <activity
+            android:name=".RegistrationActivity"
+            android:exported="true" />
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ForgetPaswwordActivity"
+            android:exported="false" />
+    </application>
+
+</manifest>
