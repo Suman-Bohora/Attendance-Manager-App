@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Attendance Manager App</string>
+    <string name="title_activity_login">LoginActivity</string>
+    <string name="title_activity_registration">RegistrationActivity</string>
+    <string name="title_activity_forget_paswword">ForgetPaswwordActivity</string>
+    <string name="title_activity_dashboard">DashboardActivity</string>
+    <string name="title_activity_splash">SplashActivity</string>
+    <string name="title_activity_student_model">studentModel</string>
+    <string name="title_activity_add_student">AddStudentActivity</string>
+    <string name="title_activity_student_list">StudentListActivity</string>
+    <string name="title_activity_mark_attendance">MarkAttendanceActivity</string>
+    <string name="title_activity_attendance_list">AttendanceListActivity</string>
+    <string name="title_activity_register_admin">RegisterAdminActivity</string>
+    <string name="title_activity_admin_dashboard">AdminDashboardActivity</string>
+    <string name="title_activity_student_dashboard">StudentDashboardActivity</string>
+    <string name="title_activity_add_teacher">AddTeacherActivity</string>
+    <string name="title_activity_profile">ProfileActivity</string>
+    <string name="title_activity_scan_attendance">ScanAttendanceActivity</string>
+</resources>
