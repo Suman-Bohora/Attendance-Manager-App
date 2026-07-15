@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "583690983698",
+    "firebase_url": "https://attendance-manager-app-658c5-default-rtdb.firebaseio.com",
+    "project_id": "attendance-manager-app-658c5",
+    "storage_bucket": "attendance-manager-app-658c5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:583690983698:android:4a7d04c122dba02e313bcb",
+        "android_client_info": {
+          "package_name": "com.example.attendancemanagerapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB88Pn9bIldNwCZ1xUDnyACOnBJkvhQDqI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
