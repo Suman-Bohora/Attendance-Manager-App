@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material3.*
@@ -23,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -127,7 +129,8 @@ fun StudentDashboardScreen() {
                 IconButton(
                     onClick = {
                         context.startActivity(Intent(context, ProfileActivity::class.java))
-                    }
+                    },
+                    modifier = Modifier.testTag("nav_profile")
                 ) {
                     Icon(
                         imageVector = Icons.Default.Person,
@@ -147,21 +150,40 @@ fun StudentDashboardScreen() {
 
         Column(modifier = Modifier.padding(20.dp)) {
 
-            Button(
-                onClick = {
-                    context.startActivity(Intent(context, ScanAttendanceActivity::class.java))
-                },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = StudentPrimary)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.QrCodeScanner,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text("Scan QR Attendance")
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Button(
+                    onClick = {
+                        context.startActivity(Intent(context, ScanAttendanceActivity::class.java))
+                    },
+                    modifier = Modifier.weight(1f).testTag("scan_qr_btn"),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = StudentPrimary)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.QrCodeScanner,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Scan QR", fontSize = 14.sp)
+                }
+
+                Button(
+                    onClick = {
+                        context.startActivity(Intent(context, ChangePasswordActivity::class.java))
+                    },
+                    modifier = Modifier.weight(1f).testTag("change_password_btn"),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = StudentPrimary)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Lock,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Password", fontSize = 14.sp)
+                }
             }
 
             Spacer(modifier = Modifier.height(20.dp))
@@ -171,7 +193,7 @@ fun StudentDashboardScreen() {
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().testTag("percentage_card")
             ) {
                 Column(
                     modifier = Modifier
@@ -246,18 +268,22 @@ fun StudentDashboardScreen() {
                 Text(
                     text = "Nothing to show yet.",
                     color = Color.Gray,
-                    fontSize = 13.sp
+                    fontSize = 13.sp,
+                    modifier = Modifier.testTag("empty_attendance_msg")
                 )
             }
 
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            LazyColumn(
+                modifier = Modifier.testTag("attendance_list"),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
                 items(thisMonthRecords.sortedByDescending { it?.date }) { record ->
                     record?.let {
                         Card(
                             shape = RoundedCornerShape(14.dp),
                             colors = CardDefaults.cardColors(containerColor = Color.White),
                             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth().testTag("attendance_record_${it.id}")
                         ) {
                             Row(
                                 modifier = Modifier

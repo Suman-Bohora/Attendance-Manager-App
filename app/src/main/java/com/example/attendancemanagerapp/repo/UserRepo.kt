@@ -10,7 +10,10 @@ interface UserRepo {
     fun register(email: String,password: String,
                  callback: (Boolean, String, String) -> Unit)
 
-    fun forgetPassword(email: String, password: String,
+    fun forgetPassword(email: String,
+                       callback: (Boolean, String) -> Unit)
+
+    fun changePassword(newPassword: String,
                        callback: (Boolean, String) -> Unit)
 
     fun getUserById(id: String,

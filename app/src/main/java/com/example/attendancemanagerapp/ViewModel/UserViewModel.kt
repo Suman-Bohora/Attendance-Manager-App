@@ -17,10 +17,16 @@ class UserViewModel (val repo: UserRepo): ViewModel() {
     ){repo.register(email,password, callback)
     }
 
-    fun forgetPassword(email: String, password: String,
+    fun forgetPassword(email: String,
                        callback: (Boolean, String) -> Unit
-    ){repo.forgetPassword(email,password, callback)
+    ){repo.forgetPassword(email, callback)
     }
+
+    fun changePassword(newPassword: String,
+                       callback: (Boolean, String) -> Unit
+    ){repo.changePassword(newPassword, callback)
+    }
+
     private val _users = MutableLiveData<UserModel?>()
     val users : MutableLiveData<UserModel?> get() = _users
 

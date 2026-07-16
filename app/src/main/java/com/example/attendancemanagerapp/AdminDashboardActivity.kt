@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -96,7 +97,8 @@ fun AdminDashboardScreen() {
                 IconButton(
                     onClick = {
                         context.startActivity(Intent(context, ProfileActivity::class.java))
-                    }
+                    },
+                    modifier = Modifier.testTag("nav_profile")
                 ) {
                     Icon(
                         imageVector = Icons.Default.Person,
@@ -120,7 +122,7 @@ fun AdminDashboardScreen() {
                 onClick = {
                     context.startActivity(Intent(context, AddTeacherActivity::class.java))
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("add_teacher_btn"),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = AdminPrimary)
             ) {
@@ -135,7 +137,7 @@ fun AdminDashboardScreen() {
                 onClick = {
                     context.startActivity(Intent(context, StudentListActivity::class.java))
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("manage_students_btn"),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = AdminPrimary)
             ) {
@@ -160,11 +162,14 @@ fun AdminDashboardScreen() {
                     text = "No teachers yet. Tap \"Add Teacher\" to create one.",
                     color = Color.Gray,
                     fontSize = 13.sp,
-                    modifier = Modifier.padding(vertical = 12.dp)
+                    modifier = Modifier.padding(vertical = 12.dp).testTag("empty_teachers_msg")
                 )
             }
 
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            LazyColumn(
+                modifier = Modifier.testTag("teacher_list"),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 items(teachers) { teacher ->
                     teacher?.let {
                         Card(
@@ -173,7 +178,7 @@ fun AdminDashboardScreen() {
                                 containerColor = if (it.banned) Color(0xFFFCE9E9) else Color.White
                             ),
                             elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth().testTag("teacher_card_${it.id}")
                         ) {
                             Column(modifier = Modifier.padding(14.dp)) {
                                 Row(
@@ -233,7 +238,7 @@ fun AdminDashboardScreen() {
                                                 if (success) viewModel.getAllTeachers()
                                             }
                                         },
-                                        modifier = Modifier.weight(1f),
+                                        modifier = Modifier.weight(1f).testTag("ban_btn_${it.id}"),
                                         shape = RoundedCornerShape(10.dp)
                                     ) {
                                         Icon(
@@ -250,7 +255,7 @@ fun AdminDashboardScreen() {
                                             confirmDeleteId = it.id
                                             confirmDeleteName = it.name
                                         },
-                                        modifier = Modifier.weight(1f),
+                                        modifier = Modifier.weight(1f).testTag("delete_btn_${it.id}"),
                                         shape = RoundedCornerShape(10.dp),
                                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFC0392B))
                                     ) {
@@ -273,13 +278,16 @@ fun AdminDashboardScreen() {
             title = { Text("Delete $confirmDeleteName?") },
             text = { Text("This removes their account data permanently. This cannot be undone.") },
             confirmButton = {
-                TextButton(onClick = {
-                    viewModel.deleteUser(confirmDeleteId!!) { success, message ->
-                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-                        if (success) viewModel.getAllTeachers()
-                    }
-                    confirmDeleteId = null
-                }) {
+                TextButton(
+                    onClick = {
+                        viewModel.deleteUser(confirmDeleteId!!) { success, message ->
+                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                            if (success) viewModel.getAllTeachers()
+                        }
+                        confirmDeleteId = null
+                    },
+                    modifier = Modifier.testTag("confirm_delete_btn")
+                ) {
                     Text("Delete", color = Color(0xFFC0392B))
                 }
             },

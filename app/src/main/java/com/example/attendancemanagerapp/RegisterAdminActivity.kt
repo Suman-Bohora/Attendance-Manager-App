@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -64,7 +65,7 @@ fun RegisterAdminBody() {
 
         when (adminExists) {
             null -> {
-                CircularProgressIndicator()
+                CircularProgressIndicator(modifier = Modifier.testTag("loading"))
                 Spacer(modifier = Modifier.height(12.dp))
                 Text("Checking...")
             }
@@ -73,7 +74,7 @@ fun RegisterAdminBody() {
                 Card(
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth().testTag("admin_exists_card")
                 ) {
                     Column(
                         modifier = Modifier.padding(24.dp),
@@ -94,7 +95,7 @@ fun RegisterAdminBody() {
                             onClick = {
                                 context.startActivity(Intent(context, LoginActivity::class.java))
                             },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth().testTag("go_to_login_btn")
                         ) {
                             Text("Go to Login")
                         }
@@ -107,7 +108,7 @@ fun RegisterAdminBody() {
                     shape = RoundedCornerShape(20.dp),
                     elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth().testTag("register_admin_card")
                 ) {
                     Column(modifier = Modifier.padding(20.dp)) {
 
@@ -126,7 +127,7 @@ fun RegisterAdminBody() {
                         OutlinedTextField(
                             value = fullName,
                             onValueChange = { fullName = it },
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().testTag("admin_name"),
                             placeholder = { Text("Full Name") },
                             shape = RoundedCornerShape(12.dp)
                         )
@@ -136,7 +137,7 @@ fun RegisterAdminBody() {
                         OutlinedTextField(
                             value = email,
                             onValueChange = { email = it },
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().testTag("admin_email"),
                             placeholder = { Text("Email") },
                             shape = RoundedCornerShape(12.dp)
                         )
@@ -146,7 +147,7 @@ fun RegisterAdminBody() {
                         OutlinedTextField(
                             value = password,
                             onValueChange = { password = it },
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().testTag("admin_password"),
                             placeholder = { Text("Password") },
                             visualTransformation =
                                 if (visibility) VisualTransformation.None
@@ -211,7 +212,7 @@ fun RegisterAdminBody() {
                                     }
                                 }
                             },
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().testTag("register_admin_btn"),
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A90E2))
                         ) {

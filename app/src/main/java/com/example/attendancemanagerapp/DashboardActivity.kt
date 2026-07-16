@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -35,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -82,7 +84,7 @@ fun DashboardBody() {
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = Color.White),
             elevation = CardDefaults.cardElevation(defaultElevation = 10.dp),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().testTag("dashboard_card")
         ) {
 
             Column(
@@ -141,7 +143,8 @@ fun DashboardBody() {
                                 fontSize = 20.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.Black
-                            )
+                            ),
+                            modifier = Modifier.testTag("welcome_text")
                         )
 
                         Spacer(modifier = Modifier.height(5.dp))
@@ -151,7 +154,8 @@ fun DashboardBody() {
                             style = TextStyle(
                                 fontSize = 14.sp,
                                 color = Color.Gray
-                            )
+                            ),
+                            modifier = Modifier.testTag("faculty_text")
                         )
                     }
                 }
@@ -164,7 +168,7 @@ fun DashboardBody() {
                             Intent(context, MarkAttendanceActivity::class.java)
                         )
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("mark_attendance_btn"),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A90E2))
                 ) {
                     Text("Mark Attendance")
@@ -178,7 +182,7 @@ fun DashboardBody() {
                             Intent(context, AttendanceListActivity::class.java)
                         )
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("view_attendance_btn"),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A90E2))
                 ) {
                     Text("View Attendance")
@@ -191,12 +195,26 @@ fun DashboardBody() {
                     onClick = {
                         context.startActivity(Intent(context, ProfileActivity::class.java))
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("view_profile_btn"),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF4A90E2))
                 ) {
                     Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
                     Text("View Profile")
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                OutlinedButton(
+                    onClick = {
+                        context.startActivity(Intent(context, ChangePasswordActivity::class.java))
+                    },
+                    modifier = Modifier.fillMaxWidth().testTag("change_password_btn"),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF4A90E2))
+                ) {
+                    Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Change Password")
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))
@@ -215,7 +233,7 @@ fun DashboardBody() {
                             }
                         }
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("logout_btn"),
                     colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(
                         contentColor = Color(0xFFE57373)
                     )

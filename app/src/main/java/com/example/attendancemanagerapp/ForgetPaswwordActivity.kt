@@ -7,7 +7,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -128,7 +127,7 @@ fun ForgetPasswordBody() {
                                 return@Button
                             }
                             isSending = true
-                            viewModel.forgetPassword(email.trim(), "") { success, message ->
+                            viewModel.forgetPassword(email.trim()) { success, message ->
                                 isSending = false
                                 Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                                 if (success) {

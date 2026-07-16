@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -156,7 +157,7 @@ fun LoginBody() {
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("email"),
             shape = RoundedCornerShape(12.dp),
             placeholder = { Text("Enter Email") }
         )
@@ -166,7 +167,7 @@ fun LoginBody() {
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("password"),
             shape = RoundedCornerShape(12.dp),
             placeholder = { Text("Enter Password") },
             visualTransformation =
@@ -220,7 +221,7 @@ fun LoginBody() {
                     }
                 }
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().testTag("login")
         ) {
             Text("LOGIN")
         }
@@ -236,7 +237,7 @@ fun LoginBody() {
                     context.startActivity(
                         Intent(context, RegistrationActivity::class.java)
                     )
-                },
+                }.testTag("register"),
                 color = Color(0xFF1976D2)
             )
         }

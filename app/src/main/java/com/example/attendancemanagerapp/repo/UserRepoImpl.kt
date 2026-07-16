@@ -46,16 +46,26 @@ class UserRepoImpl : UserRepo {
 
     override fun forgetPassword(
         email: String,
-        password: String,
         callback: (Boolean, String) -> Unit
     ) {
-        auth.sendPasswordResetEmail(email).addOnCompleteListener {
+        auth.sendPasswordResetEmail(email.trim()).addOnCompleteListener {
             if (it.isSuccessful){
                 callback(true,"Reset Link sent to $email")
             } else {
                 callback(false,"${it.exception?.message}")
             }
         }
+    }
+
+    override fun changePassword(newPassword: String, callback: (Boolean, String) -> Unit) {
+        val user = auth.currentUser
+        user?.updatePassword(newPassword)?.addOnCompleteListener {
+            if (it.isSuccessful) {
+                callback(true, "Password changed successfully")
+            } else {
+                callback(false, "${it.exception?.message}")
+            }
+        } ?: callback(false, "User not logged in")
     }
 
     override fun getUserById(

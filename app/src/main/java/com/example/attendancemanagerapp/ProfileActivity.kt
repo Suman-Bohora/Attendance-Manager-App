@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -103,7 +104,10 @@ fun ProfileScreen() {
                 .padding(horizontal = 12.dp, vertical = 20.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = { (context as? ComponentActivity)?.finish() }) {
+            IconButton(
+                onClick = { (context as? ComponentActivity)?.finish() },
+                modifier = Modifier.testTag("back_button")
+            ) {
                 Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = Color.White)
             }
             Spacer(modifier = Modifier.width(4.dp))
@@ -145,7 +149,8 @@ fun ProfileScreen() {
                 text = name.ifBlank { "Unnamed" },
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF1A1A1A)
+                color = Color(0xFF1A1A1A),
+                modifier = Modifier.testTag("profile_name")
             )
 
             Spacer(modifier = Modifier.height(6.dp))
@@ -155,6 +160,7 @@ fun ProfileScreen() {
                 modifier = Modifier
                     .background(ProfilePrimary.copy(alpha = 0.12f), RoundedCornerShape(20.dp))
                     .padding(horizontal = 14.dp, vertical = 6.dp)
+                    .testTag("role_badge")
             ) {
                 Icon(roleIcon, contentDescription = null, tint = ProfilePrimary, modifier = Modifier.size(14.dp))
                 Spacer(modifier = Modifier.width(6.dp))
@@ -167,30 +173,30 @@ fun ProfileScreen() {
                 shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
                 elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().testTag("profile_card")
             ) {
                 Column(modifier = Modifier.padding(6.dp)) {
 
-                    ProfileInfoRow(icon = Icons.Default.Email, label = "Email", value = email.ifBlank { "—" })
+                    ProfileInfoRow(icon = Icons.Default.Email, label = "Email", value = email.ifBlank { "—" }, tag = "email_row")
 
                     if (facultyName.isNotBlank()) {
                         HorizontalDivider(color = Color(0xFFEFEFEF))
-                        ProfileInfoRow(icon = Icons.Default.School, label = "Faculty", value = facultyName)
+                        ProfileInfoRow(icon = Icons.Default.School, label = "Faculty", value = facultyName, tag = "faculty_row")
                     }
 
                     if (role == "student") {
                         studentDetails?.let { s ->
                             if (s.rollNumber.isNotBlank()) {
                                 HorizontalDivider(color = Color(0xFFEFEFEF))
-                                ProfileInfoRow(icon = Icons.Default.Badge, label = "Roll Number", value = s.rollNumber)
+                                ProfileInfoRow(icon = Icons.Default.Badge, label = "Roll Number", value = s.rollNumber, tag = "roll_number_row")
                             }
                             if (s.className.isNotBlank()) {
                                 HorizontalDivider(color = Color(0xFFEFEFEF))
-                                ProfileInfoRow(icon = Icons.Default.School, label = "Class", value = s.className)
+                                ProfileInfoRow(icon = Icons.Default.School, label = "Class", value = s.className, tag = "class_row")
                             }
                             if (s.contact.isNotBlank()) {
                                 HorizontalDivider(color = Color(0xFFEFEFEF))
-                                ProfileInfoRow(icon = Icons.Default.Person, label = "Contact", value = s.contact)
+                                ProfileInfoRow(icon = Icons.Default.Person, label = "Contact", value = s.contact, tag = "contact_row")
                             }
                         }
                     }
@@ -201,11 +207,12 @@ fun ProfileScreen() {
 }
 
 @Composable
-fun ProfileInfoRow(icon: ImageVector, label: String, value: String) {
+fun ProfileInfoRow(icon: ImageVector, label: String, value: String, tag: String = "") {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .then(if (tag.isNotEmpty()) Modifier.testTag(tag) else Modifier),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(

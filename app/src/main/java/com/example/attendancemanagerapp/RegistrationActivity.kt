@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -93,7 +94,7 @@ fun RegisterBody() {
                         context.startActivity(Intent(context, LoginActivity::class.java))
                         (context as? ComponentActivity)?.finish()
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("back_to_login"),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A90E2))
                 ) {
@@ -106,7 +107,7 @@ fun RegisterBody() {
                     onClick = {
                         context.startActivity(Intent(context, RegisterAdminActivity::class.java))
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("register_admin_nav"),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text("First time setup? Register Admin")

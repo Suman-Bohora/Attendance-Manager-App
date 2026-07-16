@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -67,7 +68,10 @@ fun AddTeacherScreen() {
                 .padding(horizontal = 12.dp, vertical = 20.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = { (context as? ComponentActivity)?.finish() }) {
+            IconButton(
+                onClick = { (context as? ComponentActivity)?.finish() },
+                modifier = Modifier.testTag("back_button")
+            ) {
                 Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = Color.White)
             }
             Spacer(modifier = Modifier.width(4.dp))
@@ -91,7 +95,7 @@ fun AddTeacherScreen() {
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().testTag("add_teacher_card")
             ) {
                 Column(
                     modifier = Modifier.padding(20.dp),
@@ -119,7 +123,7 @@ fun AddTeacherScreen() {
                         label = { Text("Full Name") },
                         leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
                         shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().testTag("teacher_name_field")
                     )
                     Spacer(modifier = Modifier.height(14.dp))
 
@@ -129,7 +133,7 @@ fun AddTeacherScreen() {
                         label = { Text("Email") },
                         leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
                         shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().testTag("teacher_email_field")
                     )
                     Spacer(modifier = Modifier.height(14.dp))
 
@@ -139,13 +143,14 @@ fun AddTeacherScreen() {
                         label = { Text("Temporary Password") },
                         leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
                         shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().testTag("teacher_password_field")
                     )
                     Spacer(modifier = Modifier.height(14.dp))
 
                     ExposedDropdownMenuBox(
                         expanded = expanded,
-                        onExpandedChange = { expanded = !expanded }
+                        onExpandedChange = { expanded = !expanded },
+                        modifier = Modifier.testTag("faculty_dropdown_box")
                     ) {
                         OutlinedTextField(
                             value = faculty,
@@ -158,10 +163,12 @@ fun AddTeacherScreen() {
                             modifier = Modifier
                                 .menuAnchor()
                                 .fillMaxWidth()
+                                .testTag("faculty_field")
                         )
                         ExposedDropdownMenu(
                             expanded = expanded,
-                            onDismissRequest = { expanded = false }
+                            onDismissRequest = { expanded = false },
+                            modifier = Modifier.testTag("faculty_menu")
                         ) {
                             facultyOptions.forEach { option ->
                                 DropdownMenuItem(
@@ -169,7 +176,8 @@ fun AddTeacherScreen() {
                                     onClick = {
                                         faculty = option
                                         expanded = false
-                                    }
+                                    },
+                                    modifier = Modifier.testTag("faculty_option_$option")
                                 )
                             }
                         }
@@ -222,7 +230,8 @@ fun AddTeacherScreen() {
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(52.dp),
+                            .height(52.dp)
+                            .testTag("create_teacher_btn"),
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = AdminPrimary),
                         enabled = !isSaving
